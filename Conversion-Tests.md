@@ -14,7 +14,7 @@ I've performed some conversion tests to assess the conversion success rate of `p
 | 9.21       | 688 (90,05%) | 76 (9,95%) | 0 (0%) |
 | 9.22       | 703 (92,02%) | 61 (7,98%) | 0 (0%) |
 
-Only the tests related to Ghostscript versions that give at least 50% of success are shown. The meaning of the results is the following:
+Only the tests related to Ghostscript versions that gave at least 50% of success are shown. The meaning of the results is the following:
 + **PASS**: The resulting PDF file is a valid PDF/A-1B file.
 + **FAIL**: The resulting PDF file is not a valid PDF/A-1B file.
 + **ERROR**: An error occurred in the workflow (Ghostscript met an unrecognized option, failed to produce a PDF file, crashed, etc. or veraPDF crashed)
@@ -55,3 +55,38 @@ All the tests were done by using `pdf2archive v0.1-1` on different GNU/Linux x86
 | 9.20       | 68   | 1    | 0     |
 | 9.21       | 52   | 17   | 0     |
 | 9.22       | 67   | 2    | 0     |
+
+### Test #02
+#### Settings
+| Setting      | Value                                                                                 |
+|--------------|---------------------------------------------------------------------------------------|
+| Linux Kernel | 2.6.32 (x86_64)                                                                       |
+| Java Version | OpenJDK "1.8.0_151"                                                                   |
+| Test Files   | 695 PDF files in [arXiv_pdf_1210_002](https://archive.org/details/arXiv_pdf_1210_002) |
+#### Results
+| GS Version | PASS | FAIL | ERROR |
+|------------|------|------|-------|
+| 8.63       | 0    | 0    | 695   |
+| 8.64       | 0    | 0    | 695   |
+| 8.70       | 0    | 0    | 695   |
+| 8.71       | 0    | 0    | 695   |
+| 9.00       | 0    | 0    | 695   |
+| 9.01       | 0    | 0    | 695   |
+| 9.02       | 0    | 0    | 695   |
+| 9.04       | 0    | 695  | 0     |
+| 9.05       | 0    | 695  | 0     |
+| 9.06       | 0    | 694  | 1     |
+| 9.07       | 0    | 694  | 1     |
+| 9.09       | 0    | 695  | 0     |
+| 9.10       | 0    | 692  | 3     |
+| 9.14       | 647  | 47   | 1     |
+| 9.15       | 647  | 47   | 1     |
+| 9.16       | 647  | 47   | 1     |
+| 9.18       | 647  | 47   | 1     |
+| 9.19       | 647  | 47   | 1     |
+| 9.20       | 647  | 47   | 1     |
+| 9.21       | 635  | 59   | 1     |
+| 9.22       | 635  | 59   | 1     |
+
+## Analysis
+Ghostscript versions 9.14-9.20 are the best-performing ones; it seems that 9.21 introduced some regression, that has to be investigated. It's also strange that recent versions of Ghostscript completely failed the conversion of one document (giving "ERROR"). It turns out that the resulting PDF file was indeed a valid PDF/A-1B file; the error was due to veraPDF going out of memory during the validation process. The problem appears to be related to OpenJDK; by switching to Oracle Java, the problem disappeared. Because of this reason, and since it's not a Ghostscript fault, I gave the resulting file a "PASS" instead of an "ERROR" in summing up the final results above.
